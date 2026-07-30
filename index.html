@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lookatyou.cyou - Hosein Ahmadi</title>
+    <!-- Custom Fonts: We'll use 'Pacifico' for 'Hosein' and a clean sans-serif for the rest -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;600&display=swap" rel="stylesheet">
+    
+    <!-- Main styles -->
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #00e5ff; /* Cyan-blue glow */
+            --accent-color-dim: rgba(0, 229, 255, 0.3);
+            --profile-bg: #0c0c0c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Open Sans', sans-serif;
+            overflow: hidden; /* Hide overflow until intro finishes */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* 1. Introduction Overlay (The Aperture Reveal) */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.2s ease-in-out, visibility 1.2s;
+        }
+
+        .aperture {
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            box-shadow: 0 0 50px 20px var(--accent-color);
+            background: radial-gradient(circle, transparent 20%, var(--bg-color) 70%);
+            animation: aperture-pulse 1s infinite alternate;
+        }
+
+        @keyframes aperture-pulse {
+            from { transform: scale(1); opacity: 0.5; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        .reveal-complete .intro-overlay {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* 2. Main Content Wrapper */
+        .content-wrapper {
+            max-width: 600px;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s 1s, transform 1s 1s; /* Delayed until after intro */
+        }
+
+        .reveal-complete .content-wrapper {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Profile Section */
+        .profile-container {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .profile-pic-frame {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: var(--profile-bg);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid transparent;
+            box-shadow: 0 0 25px var(--accent-color-dim);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .profile-pic-frame:hover {
+            box-shadow: 0 0 45px var(--accent-color);
+        }
+
+        /* MAKE SURE YOU PLACE 'profile_image.jpg' IN THE SAME FOLDER */
+        .profile-pic {
+            width: 120%; /* Sized to crop and zoom like the source */
+            height: 120%;
+            object-fit: cover;
+            border-radius: 50%;
+            filter: grayscale(10%) contrast(115%);
+        }
+
+        .name-and-handle {
+            margin-top: 1.8rem;
+        }
+
+        .hosein-name {
+            font-family: 'Pacifico', cursive; /* Fancy font for 'Hosein' */
+            font-size: 3.2rem;
+            color: var(--accent-color);
+            margin: 0;
+            text-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .instagram-handle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0.6rem 0 0;
+            letter-spacing: 2px;
+        }
+
+        /* Inspo Section - Text updated based on profile */
+        .inspo-section {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.3s ease;
+        }
+        
+        .inspo-section:hover {
+            transform: scale(1.03);
+        }
+
+        .inspo-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .inspo-text {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            color: #eeeeee;
+            margin: 0;
+        }
+
+        /* Connect Section */
+        .connect-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .connect-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 1.3rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+            box-sizing: border-box;
+            border: none;
+        }
+
+        .connect-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-4px);
+        }
+
+        .connect-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Instagram Button - Cyan/Blue gradient */
+        .insta-btn {
+            background-image: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        /* Mail Button - Dark/Cyan border */
+        .mail-btn {
+            background-color: #111;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color-dim);
+            box-shadow: 0 0 10px var(--accent-color-dim);
+        }
+        
+        .mail-btn:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 18px var(--accent-color);
+            color: #fff;
+        }
+
+        /* Stats (Maybe section for future) */
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .hosein-name { font-size: 2.5rem; }
+            .inspo-text { font-size: 1.5rem; }
+            .profile-pic-frame { width: 110px; height: 110px; }
+            .content-wrapper { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. The Intro Overlay (The Wow Effect) -->
+    <div class="intro-overlay">
+        <div class="aperture"></div>
+    </div>
+
+    <!-- 2. Main Content -->
+    <main class="content-wrapper">
+        <header class="profile-container">
+            <div class="profile-pic-frame">
+                <!-- User MUST replace this with their actual file named 'profile_image.jpg' -->
+                <img src="profile_image.jpg" alt="Hosein Ahmadi" class="profile-pic">
+            </div>
+            <div class="name-and-handle">
+                <h1 class="hosein-name">Hosein</h1>
+                <p class="instagram-handle">@housein_ahmadi</p>
+            </div>
+        </header>
+
+        <!-- Dynamic interpretation of 'Inspo Needed' -->
+        <section class="inspo-section">
+            <p class="inspo-title">Inspo</p>
+            <p class="inspo-text">Turn. On. The. Lights.</p>
+        </section>
+
+        <!-- Connect Links -->
+        <section class="connect-section">
+            <a href="https://instagram.com/housein_ahmadi" class="connect-btn insta-btn" target="_blank">Connect on Instagram</a>
+            <!-- Connect with your personal domain email -->
+            <a href="mailto:me@lookatyou.cyou" class="connect-btn mail-btn">Email Me</a>
+        </section>
+
+        <!-- Future Stats Placeholder (e.g., 91 Followers) -->
+        <footer class="stats-section">
+            <div>Stories: Unwritten</div>
+            <div>|</div>
+            <div>Spark: Searching</div>
+        </footer>
+    </main>
+
+    <!-- 3. The Script for the Reveal Animation -->
+    <script>
+        // Execute after everything is fully loaded
+        window.addEventListener('load', () => {
+            // Give a small delay to make the aperture effect clearer
+            setTimeout(() => {
+                document.body.classList.add('reveal-complete');
+            }, 800); // 0.8-second aperture reveal
+        });
+    </script>
+</body>
+</html>
